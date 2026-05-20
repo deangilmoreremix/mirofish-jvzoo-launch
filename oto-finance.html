@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Financial Markets Pack — MiroFish</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--primary:#eab308;--secondary:#15803d;--accent:#fbbf24;--dark:#1a1a0a;--darker:#0a0a05;--card:#1f1f0f;--text:#e2e8f0;--text-dim:#94a3b8}
+body{font-family:Inter,sans-serif;background:var(--darker);color:var(--text);line-height:1.6}
+.gradient-bg{position:fixed;top:0;left:0;right:0;bottom:0;background:radial-gradient(ellipse 80% 50% at 20% 40%,rgba(234,179,8,.08) 0%,transparent 50%),radial-gradient(ellipse 60% 40% at 80% 60%,rgba(21,128,61,.06) 0%,transparent 50%);pointer-events:none;z-index:-1}
+nav{position:fixed;top:0;width:100%;padding:1rem 4%;display:flex;justify-content:space-between;align-items:center;background:rgba(10,10,5,.95);backdrop-filter:blur(20px);z-index:1000;border-bottom:1px solid rgba(234,179,8,.2)}
+.logo{font-size:1.5rem;font-weight:800;color:var(--primary);display:flex;align-items:center;gap:.5rem}
+.nav-cta{background:var(--primary);color:#000;padding:.75rem 1.5rem;border-radius:8px;font-weight:600;text-decoration:none;font-size:.9rem}
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8rem 4% 4rem;text-align:center}
+.countdown{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);color:#ef4444;padding:.5rem 1.5rem;border-radius:50px;font-size:.85rem;font-weight:600;margin-bottom:2rem}
+h1{font-size:clamp(2.5rem,6vw,4rem);font-weight:900;line-height:1.1;margin-bottom:1.5rem;color:#fff}
+h1 span{color:var(--primary)}
+.hero-subtitle{font-size:1.25rem;color:var(--text-dim);max-width:600px;margin:0 auto 2rem}
+.cta-group{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn{padding:1rem 2rem;font-size:1rem;font-weight:600;border-radius:12px;cursor:pointer;transition:all .3s;text-decoration:none}
+.btn-primary{background:var(--primary);color:#000;border:none}
+.btn-secondary{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.2)}
+.section{padding:6rem 4%;max-width:1200px;margin:0 auto}
+.section-header{text-align:center;margin-bottom:4rem}
+.section-title{font-size:2.5rem;font-weight:800;margin-bottom:1rem;color:#fff}
+.section-title span{color:var(--primary)}
+.section-subtitle{color:var(--text-dim);max-width:600px;margin:0 auto;font-size:1.1rem}
+.macro-box{background:var(--card);border-radius:20px;padding:2rem;border:1px solid rgba(234,179,8,.2);max-width:600px;margin:0 auto}
+.macro-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;padding:1rem 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.macro-row:last-child{border-bottom:none}
+.macro-label{color:var(--text-dim)}
+.macro-value{font-weight:600;text-align:right}
+.macro-value.up{color:#22c55e}
+.macro-value.down{color:#ef4444}
+.prob-display{background:rgba(0,0,0,.3);border-radius:12px;padding:1.5rem;margin:1.5rem 0}
+.prob-bar{height:24px;background:rgba(255,255,255,.1);border-radius:8px;overflow:hidden;margin:.5rem 0}
+.prob-fill{height:100%;background:linear-gradient(90deg,var(--secondary),var(--primary));border-radius:8px;transition:width 1s}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.5rem}
+.feature-card{background:var(--card);border-radius:16px;padding:1.5rem;border:1px solid rgba(234,179,8,.2)}
+.feature-title{font-size:1.1rem;font-weight:700;margin-bottom:.5rem;color:#fff}
+.feature-desc{color:var(--text-dim);font-size:.9rem}
+.pricing-card{background:var(--card);border-radius:24px;padding:3rem;border:1px solid rgba(234,179,8,.2);text-align:center;max-width:400px;margin:0 auto}
+.pricing-amount{font-size:4rem;font-weight:800;color:var(--primary);margin:1.5rem 0}
+.pricing-amount span{font-size:1rem;color:var(--text-dim)}
+footer{padding:3rem 4%;text-align:center;color:var(--text-dim);border-top:1px solid rgba(234,179,8,.1)}
+</style>
+</head>
+<body>
+<div class="gradient-bg"></div>
+<nav>
+<div class="logo">🐟 MiroFish</div>
+<a href="#" class="nav-cta">Get Finance Pack — $67</a>
+</nav>
+<section class="hero">
+<div class="countdown">🔥 LAUNCH PRICE: <span id="countdown">00 : 00 : 00 : 00</span></div>
+<h1>Trade the <span>Macro</span></h1>
+<p class="hero-subtitle">Fed rate decisions, S&P targets, Bitcoin halving cycles — the AI that reads economic indicators.</p>
+<div class="cta-group">
+<a href="#" class="btn btn-primary">Get Finance Pack — $67</a>
+<a href="#demo" class="btn btn-secondary">See Analysis</a>
+</div>
+</section>
+<section class="section" id="demo">
+<div class="section-header">
+<h2 class="section-title">FOMC Meeting — <span>Rate Decision</span></h2>
+</div>
+<div class="macro-box">
+<div style="text-align:center;margin-bottom:1.5rem">
+<span style="font-size:.85rem;color:var(--primary);font-weight:600">MARCH 2025 FOMC MEETING</span>
+</div>
+<div class="macro-row"><span class="macro-label">CPI (Last)</span><span class="macro-value down">2.8% (-0.1%)</span></div>
+<div class="macro-row"><span class="macro-label">Jobs Report</span><span class="macro-value up">+145K (below est)</span></div>
+<div class="macro-row"><span class="macro-label">GDP Q4</span><span class="macro-value down">1.9% (slower)</span></div>
+<div class="macro-row"><span class="macro-label">Futures Pricing</span><span class="macro-value">67% cut odds</span></div>
+<div class="prob-display">
+<div style="margin-bottom:.5rem;font-weight:600">MiroFish Multi-Model Consensus:</div>
+<div style="margin-bottom:.5rem"><span style="color:#22c55e">Cut 25 bps:</span> 64%</div>
+<div class="prob-bar"><div class="prob-fill" style="width:64%"></div></div>
+<div style="margin:.5rem 0"><span style="color:var(--accent)">No change:</span> 31%</div>
+<div class="prob-bar"><div class="prob-fill" style="width:31%"></div></div>
+</div>
+<div style="padding:1rem;background:rgba(234,179,8,.1);border-radius:8px;border:1px solid rgba(234,179,8,.3)">
+💡 <strong>Market Inefficiency Detected:</strong><br>
+<span style="font-size:.9rem;color:var(--text-dim)">Kalshi pricing 67% | MiroFish true: 64% | Slight overpricing = fade opportunity</span>
+</div>
+</div>
+</section>
+<section class="section" style="background:linear-gradient(180deg,var(--darker) 0%,rgba(234,179,8,.05) 100%)">
+<div class="section-header">
+<h2 class="section-title">Everything You Need for <span>Financial Markets</span></h2>
+</div>
+<div class="features-grid">
+<div class="feature-card"><div class="feature-title">🏦 Fed Policy</div><div class="feature-desc">FOMC meeting predictions, rate decision forecasting, Fed speak analysis.</div></div>
+<div class="feature-card"><div class="feature-title">📈 S&P 500</div><div class="feature-desc">Month-end targets, volatility forecasts, sector rotation signals.</div></div>
+<div class="feature-card"><div class="feature-title">₿ Bitcoin/Ethereum</div><div class="feature-desc">Halving cycle models, on-chain analysis, whale wallet tracking.</div></div>
+<div class="feature-card"><div class="feature-title">📊 Inflation (CPI)</div><div class="feature-desc">Monthly print predictions, core vs headline analysis.</div></div>
+<div class="feature-card"><div class="feature-title">📉 GDP Growth</div><div class="feature-desc">Quarterly forecasts, recession odds, leading indicators.</div></div>
+<div class="feature-card"><div class="feature-title">💰 Earnings</div><div class="feature-desc">Beat/miss predictions, guidance surprises, options pricing.</div></div>
+</div>
+</section>
+<section class="section">
+<div class="pricing-card">
+<div style="font-size:.85rem;color:var(--primary);font-weight:600;letter-spacing:.1em">OTO #5 — FINANCIAL MARKETS PACK</div>
+<div class="pricing-amount">$67<span>/one-time</span></div>
+<p style="color:var(--text-dim);margin-bottom:1.5rem">Trade with an edge. One-time payment.</p>
+<ul style="list-style:none;text-align:left;margin:1.5rem 0">
+<li style="padding:.5rem 0;color:var(--text-dim)">✓ Fed policy forecasting</li>
+<li style="padding:.5rem 0;color:var(--text-dim)">✓ Crypto trend analysis</li>
+<li style="padding:.5rem 0;color:var(--text-dim)">✓ S&P 500 predictions</li>
+<li style="padding:.5rem 0;color:var(--text-dim)">✓ Earnings forecasts</li>
+</ul>
+<a href="#" class="btn btn-primary" style="width:100%">Get Finance Pack — $67</a>
+</div>
+</section>
+<footer><p>© 2025 MiroFish.ai — Financial Markets Pack</p></footer>
+</body>
+<script>
+function updateCountdown(){const now=new Date();const end=new Date("2025-12-31");const diff=end-now;const d=Math.floor(diff/86400000);const h=Math.floor(diff%86400000/3600000);const m=Math.floor(diff%3600000/60000);const s=Math.floor(diff%60000/1000);document.getElementById("countdown").textContent=d.toString().padStart(2,"0")+" : "+h.toString().padStart(2,"0")+" : "+m.toString().padStart(2,"0")+" : "+s.toString().padStart(2,"0")}setInterval(updateCountdown,1000);updateCountdown();
+</script>
+</html>

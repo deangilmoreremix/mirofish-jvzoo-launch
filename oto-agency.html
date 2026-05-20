@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agency License — MiroFish</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--primary:#fbbf24;--secondary:#000;--accent:#f59e0b;--dark:#1a1a00;--darker:#0a0a00;--card:#1f1f05;--text:#e2e8f0;--text-dim:#94a3b8}
+body{font-family:Inter,sans-serif;background:var(--darker);color:var(--text);line-height:1.6}
+.gradient-bg{position:fixed;top:0;left:0;right:0;bottom:0;background:radial-gradient(ellipse 80% 50% at 20% 40%,rgba(251,191,36,.08) 0%,transparent 50%),radial-gradient(ellipse 60% 40% at 80% 60%,rgba(0,0,0,.1) 0%,transparent 50%);pointer-events:none;z-index:-1}
+nav{position:fixed;top:0;width:100%;padding:1rem 4%;display:flex;justify-content:space-between;align-items:center;background:rgba(0,0,0,.95);backdrop-filter:blur(20px);z-index:1000;border-bottom:1px solid rgba(251,191,36,.3)}
+.logo{font-size:1.5rem;font-weight:800;color:var(--primary);display:flex;align-items:center;gap:.5rem}
+.nav-cta{background:var(--primary);color:#000;padding:.75rem 1.5rem;border-radius:8px;font-weight:600;text-decoration:none;font-size:.9rem}
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8rem 4% 4rem;text-align:center}
+.countdown{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);color:#ef4444;padding:.5rem 1.5rem;border-radius:50px;font-size:.85rem;font-weight:600;margin-bottom:2rem}
+h1{font-size:clamp(2.5rem,6vw,4rem);font-weight:900;line-height:1.1;margin-bottom:1.5rem;color:#fff}
+h1 span{color:var(--primary)}
+.hero-subtitle{font-size:1.25rem;color:var(--text-dim);max-width:600px;margin:0 auto 2rem}
+.cta-group{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn{padding:1rem 2rem;font-size:1rem;font-weight:600;border-radius:12px;cursor:pointer;transition:all .3s;text-decoration:none}
+.btn-primary{background:var(--primary);color:#000;border:none}
+.btn-secondary{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.2)}
+.section{padding:6rem 4%;max-width:1200px;margin:0 auto}
+.section-header{text-align:center;margin-bottom:4rem}
+.section-title{font-size:2.5rem;font-weight:800;margin-bottom:1rem;color:#fff}
+.section-title span{color:var(--primary)}
+.section-subtitle{color:var(--text-dim);max-width:600px;margin:0 auto;font-size:1.1rem}
+.calculator{background:var(--card);border-radius:20px;padding:2rem;border:1px solid rgba(251,191,36,.3);max-width:600px;margin:0 auto}
+.calc-row{display:flex;justify-content:space-between;padding:1rem 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.calc-row:last-child{border-bottom:none}
+.calc-label{color:var(--text-dim)}
+.calc-value{font-weight:700;color:var(--primary)}
+.calc-total{font-size:1.5rem;font-weight:800;color:var(--primary);padding:1.5rem 0;border-top:2px solid var(--primary);margin-top:1rem}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.5rem}
+.feature-card{background:var(--card);border-radius:16px;padding:1.5rem;border:1px solid rgba(251,191,36,.2)}
+.feature-title{font-size:1.1rem;font-weight:700;margin-bottom:.5rem;color:var(--primary)}
+.feature-desc{color:var(--text-dim);font-size:.9rem}
+.pricing-card{background:linear-gradient(135deg,var(--card),#1a1a00);border-radius:24px;padding:3rem;border:2px solid var(--primary);text-align:center;max-width:450px;margin:0 auto}
+.pricing-amount{font-size:4rem;font-weight:800;color:var(--primary);margin:1.5rem 0}
+.pricing-amount span{font-size:1rem;color:var(--text-dim)}
+.testimonial{background:var(--card);border-radius:16px;padding:1.5rem;border:1px solid rgba(251,191,36,.2);max-width:500px;margin:2rem auto;text-align:center}
+.testimonial-text{font-size:1.1rem;font-style:italic;margin-bottom:1rem;color:var(--text-dim)}
+footer{padding:3rem 4%;text-align:center;color:var(--text-dim);border-top:1px solid rgba(251,191,36,.1)}
+</style>
+</head>
+<body>
+<div class="gradient-bg"></div>
+<nav>
+<div class="logo">🐟 MiroFish</div>
+<a href="#" class="nav-cta">Get Agency License — $197</a>
+</nav>
+<section class="hero">
+<div class="countdown">🔥 LIMITED SPOTS: <span id="countdown">47 / 100 REMAINING</span></div>
+<h1>Sell <span>Intelligence</span></h1>
+<p class="hero-subtitle">White-label MiroFish reports. Charge $500 per analysis. Build a prediction consulting business in weeks.</p>
+<div class="cta-group">
+<a href="#" class="btn btn-primary">Get Agency License — $197</a>
+<a href="#calculator" class="btn btn-secondary">See Revenue Calc</a>
+</div>
+</section>
+<section class="section" id="calculator">
+<div class="section-header">
+<h2 class="section-title">Agency <span>Revenue Calculator</span></h2>
+</div>
+<div class="calculator">
+<div class="calc-row"><span class="calc-label">Per-Report Price</span><span class="calc-value">$500</span></div>
+<div class="calc-row"><span class="calc-label">Reports/Week</span><span class="calc-value">5</span></div>
+<div class="calc-row"><span class="calc-label">Weeks/Year</span><span class="calc-value">48</span></div>
+<div class="calc-total"><span>Annual Revenue:</span> $120,000</div>
+<div style="margin-top:1rem;padding:1rem;background:rgba(0,0,0,.3);border-radius:8px">
+<div style="margin-bottom:.5rem">Your Costs:</div>
+<div class="calc-row"><span class="calc-label">MiroFish Agency License</span><span class="calc-value">$197</span></div>
+<div class="calc-row"><span class="calc-label">Your Time per Report</span><span class="calc-value">15 min</span></div>
+</div>
+<div style="margin-top:1rem;text-align:center;font-size:1.25rem;font-weight:700;color:var(--primary)">Your Effective Hourly Rate: $2,000/hour</div>
+</div>
+</section>
+<section class="section" style="background:linear-gradient(180deg,var(--darker) 0%,rgba(251,191,36,.05) 100%)">
+<div class="section-header">
+<h2 class="section-title">Who Needs <span>This</span></h2>
+</div>
+<div class="features-grid">
+<div class="feature-card"><div class="feature-title">🍺 Sports Bars</div><div class="feature-desc">Game day predictions for patrons. Sell weekly packages during football season.</div></div>
+<div class="feature-card"><div class="feature-title">📊 Investment Clubs</div><div class="feature-desc">Market timing analysis for members. Monthly subscription model.</div></div>
+<div class="feature-card"><div class="feature-title">🗳️ Political Consultants</div><div class="feature-desc">Campaign strategy reports for candidates. Election cycles = recurring revenue.</div></div>
+<div class="feature-card"><div class="feature-title">🌤️ Event Planners</div><div class="feature-desc">Weather contingency reports for outdoor events. High-ticket one-offs.</div></div>
+<div class="feature-card"><div class="feature-title">📺 Media Outlets</div><div class="feature-desc">Prediction content for sports media, news sites, and blogs.</div></div>
+<div class="feature-card"><div class="feature-title">💼 Local Businesses</div><div class="feature-desc">Any business that makes decisions based on forecasts.</div></div>
+</div>
+</section>
+<section class="section">
+<div class="section-header">
+<h2 class="section-title">Agency <span>Features</span></h2>
+</div>
+<div class="features-grid">
+<div class="feature-card"><div class="feature-title">👥 50 Client Accounts</div><div class="feature-desc">Each with their own login, dashboard, and prediction history.</div></div>
+<div class="feature-card"><div class="feature-title">📄 White-Label Reports</div><div class="feature-desc">Your logo, your branding. Clients think it is your product.</div></div>
+<div class="feature-card"><div class="feature-title">📊 Client Dashboard</div><div class="feature-desc">They log in, see their predictions, and pay you monthly.</div></div>
+<div class="feature-card"><div class="feature-title">💰 Reseller Rights</div><div class="feature-desc">Sell MiroFish as your own product. Set your own prices.</div></div>
+<div class="feature-card"><div class="feature-title">🎓 Agency Training</div><div class="feature-desc">How to find clients, price your services, and close deals.</div></div>
+<div class="feature-card"><div class="feature-title">🔄 Lifetime Updates</div><div class="feature-desc">All future features included. Pay once, benefit forever.</div></div>
+</div>
+</section>
+<section class="section">
+<div class="testimonial">
+<div class="testimonial-text">"Sold a $1,500 weather prediction package to a wedding planner. Took me 20 minutes with MiroFish. She paid $1,500."</div>
+<div style="color:var(--primary);font-weight:600">— Agency Owner, Florida</div>
+</div>
+<div class="pricing-card">
+<div style="font-size:.85rem;color:var(--primary);font-weight:600;letter-spacing:.1em">OTO #6 — AGENCY LICENSE</div>
+<div class="pricing-amount">$197<span>/one-time</span></div>
+<p style="color:var(--text-dim);margin-bottom:1.5rem">Pay once. Build a $120K/year business.</p>
+<ul style="list-style:none;text-align:left;margin:1.5rem 0">
+<li style="padding:.5rem 0;color:var(--text-dim)">✓ 50 client accounts</li>
+<li style="padding:.5rem 0;color:var(--text-dim)">✓ White-label reports</li>
+<li style="padding:.5rem 0;color:var(--text-dim)">✓ Your own pricing</li>
+<li style="padding:.5rem 0;color:var(--text-dim)">✓ Reseller rights</li>
+<li style="padding:.5rem 0;color:var(--text-dim)">✓ Agency training included</li>
+</ul>
+<a href="#" class="btn btn-primary" style="width:100%">Get Agency License — $197</a>
+</div>
+</section>
+<footer><p>© 2025 MiroFish.ai — Agency License</p></footer>
+</body>
+<script>
+function updateCountdown(){const now=new Date();const end=new Date("2025-12-31");const diff=end-now;const d=Math.floor(diff/86400000);const h=Math.floor(diff%86400000/3600000);const m=Math.floor(diff%3600000/60000);const s=Math.floor(diff%60000/1000);document.getElementById("countdown").textContent=d.toString().padStart(2,"0")+" : "+h.toString().padStart(2,"0")+" : "+m.toString().padStart(2,"0")+" : "+s.toString().padStart(2,"0")}setInterval(updateCountdown,1000);updateCountdown();
+</script>
+</html>

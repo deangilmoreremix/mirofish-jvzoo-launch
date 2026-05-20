@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sports Prediction Suite — MiroFish</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--primary:#22c55e;--secondary:#0f766e;--accent:#fbbf24;--dark:#0a1a0f;--darker:#050a06;--card:#0f2315;--text:#e2e8f0;--text-dim:#94a3b8;--success:#22c55e;--danger:#ef4444}
+body{font-family:Inter,sans-serif;background:var(--darker);color:var(--text);line-height:1.6}
+.mono{font-family:JetBrains Mono,monospace}
+.gradient-bg{position:fixed;top:0;left:0;right:0;bottom:0;background:radial-gradient(ellipse 80% 50% at 20% 40%,rgba(34,197,94,.1) 0%,transparent 50%),radial-gradient(ellipse 60% 40% at 80% 60%,rgba(15,118,110,.08) 0%,transparent 50%);pointer-events:none;z-index:-1}
+nav{position:fixed;top:0;width:100%;padding:1rem 4%;display:flex;justify-content:space-between;align-items:center;background:rgba(5,10,6,.95);backdrop-filter:blur(20px);z-index:1000;border-bottom:1px solid rgba(34,197,94,.2)}
+.logo{font-size:1.5rem;font-weight:800;color:var(--primary);display:flex;align-items:center;gap:.5rem}
+.nav-cta{background:var(--primary);color:#000;padding:.75rem 1.5rem;border-radius:8px;font-weight:600;text-decoration:none;font-size:.9rem}
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8rem 4% 4rem;text-align:center;background:linear-gradient(180deg,var(--darker) 0%,rgba(34,197,94,.05) 100%)}
+.countdown{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);color:var(--danger);padding:.5rem 1.5rem;border-radius:50px;font-size:.85rem;font-weight:600;margin-bottom:2rem}
+h1{font-size:clamp(2.5rem,6vw,4rem);font-weight:900;line-height:1.1;margin-bottom:1.5rem;color:#fff}
+h1 span{color:var(--primary)}
+.hero-subtitle{font-size:1.25rem;color:var(--text-dim);max-width:600px;margin:0 auto 2rem}
+.cta-group{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:2rem}
+.btn{padding:1rem 2rem;font-size:1rem;font-weight:600;border-radius:12px;cursor:pointer;transition:all .3s;text-decoration:none;display:inline-flex;align-items:center;gap:.5rem}
+.btn-primary{background:var(--primary);color:#000;border:none;box-shadow:0 10px 40px rgba(34,197,94,.3)}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-secondary{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.2)}
+.section{padding:6rem 4%;max-width:1200px;margin:0 auto}
+.section-header{text-align:center;margin-bottom:4rem}
+.section-title{font-size:2.5rem;font-weight:800;margin-bottom:1rem;color:#fff}
+.section-title span{color:var(--primary)}
+.section-subtitle{color:var(--text-dim);max-width:600px;margin:0 auto;font-size:1.1rem}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem}
+.feature-card{background:var(--card);border-radius:20px;padding:2rem;border:1px solid rgba(34,197,94,.2);transition:all .3s}
+.feature-card:hover{transform:translateY(-4px);border-color:rgba(34,197,94,.4)}
+.feature-icon{font-size:2.5rem;margin-bottom:1rem}
+.feature-title{font-size:1.25rem;font-weight:700;margin-bottom:.75rem;color:#fff}
+.feature-desc{color:var(--text-dim);font-size:.95rem}
+.terminal{background:#0d1117;border-radius:16px;overflow:hidden;border:1px solid rgba(34,197,94,.3);max-width:700px;margin:2rem auto;font-family:JetBrains Mono,monospace;font-size:.85rem}
+.terminal-header{background:#161b22;padding:.75rem 1rem;display:flex;align-items:center;gap:.5rem}
+.terminal-btn{width:12px;height:12px;border-radius:50%}
+.terminal-btn.red{background:#ff5f57}
+.terminal-btn.yellow{background:#febc2e}
+.terminal-btn.green{background:#28c840}
+.terminal-title{color:var(--text-dim);font-size:.8rem;margin-left:1rem}
+.terminal-body{padding:1.5rem;text-align:left;max-height:350px;overflow-y:auto}
+.terminal-line{margin-bottom:.5rem}
+.terminal-line.cyan{color:var(--primary)}
+.terminal-line.green{color:var(--success)}
+.terminal-line.yellow{color:var(--accent)}
+.pricing-card{background:var(--card);border-radius:24px;padding:3rem;border:1px solid rgba(34,197,94,.2);text-align:center;max-width:400px;margin:0 auto}
+.pricing-amount{font-size:4rem;font-weight:800;color:var(--primary);margin:1.5rem 0}
+.pricing-amount span{font-size:1rem;color:var(--text-dim)}
+.guarantee{background:var(--card);border-radius:16px;padding:2rem;text-align:center;max-width:600px;margin:3rem auto;border:1px solid rgba(251,191,36,.2)}
+footer{padding:3rem 4%;text-align:center;color:var(--text-dim);border-top:1px solid rgba(34,197,94,.1)}
+</style>
+</head>
+<body>
+<div class="gradient-bg"></div>
+<nav>
+<div class="logo">🐟 MiroFish</div>
+<a href="#" class="nav-cta">Get Sports Suite — $67</a>
+</nav>
+<section class="hero">
+<div class="countdown">🔥 LAUNCH PRICE: <span id="countdown">00 : 00 : 00 : 00</span></div>
+<h1>Dominate the <span>Sports Markets</span></h1>
+<p class="hero-subtitle">The AI that reads game film, tracks injuries, monitors weather, and predicts line movement — all in 3 seconds.</p>
+<div class="cta-group">
+<a href="#" class="btn btn-primary">Get Sports Suite — $67</a>
+<a href="#demo" class="btn btn-secondary">See It In Action</a>
+</div>
+<p style="color:var(--primary);margin-top:1rem">⚡ NFL • NBA • MLB • NHL • Soccer • MMA</p>
+</section>
+<section class="section" id="demo">
+<div class="section-header">
+<h2 class="section-title">Watch It <span>Break Down a Game</span></h2>
+</div>
+<div class="terminal">
+<div class="terminal-header">
+<div class="terminal-btn red"></div><div class="terminal-btn yellow"></div><div class="terminal-btn green"></div>
+<span class="terminal-title">SPORTS AI SWARM — ANALYZING: MNF Ravens @ Steelers</span>
+</div>
+<div class="terminal-body">
+<div class="terminal-line cyan">📥 GAME CONTEXT:</div>
+<div class="terminal-line">Weather: 22°F, wind 12mph → Passing efficiency -6%</div>
+<div class="terminal-line">Lamar Jackson: Rushing +40% last 3 games</div>
+<div class="terminal-line">Steeleters: Home dogs 8-2 ATS this season</div>
+<div class="terminal-line yellow">⚡ Line movement: +2.5 → +3 detected</div>
+<div class="terminal-line cyan">🤖 1,000 AGENTS CONVERGING...</div>
+<div class="terminal-line">AGENT_127 → Weather impact: -6% passing for both QBs</div>
+<div class="terminal-line">AGENT_342 → Lamar rushing matchup: 89% success rate</div>
+<div class="terminal-line">AGENT_489 → Home dog historical: 62% cover rate</div>
+<div class="terminal-line green">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</div>
+<div class="terminal-line cyan">FINAL PROBABILITIES:</div>
+<div class="terminal-line green">🟢 Steelers +3: 61% — RECOMMENDED (+8.2% EV)</div>
+<div class="terminal-line">🟡 Under 41.5: 54%</div>
+<div class="terminal-line">🔴 Ravens -3: 39%</div>
+<div class="terminal-line">Lamar anytime TD: 58% (+115 odds)</div>
+</div>
+</div>
+</section>
+<section class="section">
+<div class="section-header">
+<h2 class="section-title">Everything You Need to <span>Win</span></h2>
+</div>
+<div class="features-grid">
+<div class="feature-card">
+<div class="feature-icon">🏈</div>
+<h3 class="feature-title">NFL Deep Analysis</h3>
+<p class="feature-desc">Injury impact modeling, weather adjustments, historical matchup data, travel fatigue models, and line movement prediction.</p>
+</div>
+<div class="feature-card">
+<div class="feature-icon">🏀</div>
+<h3 class="feature-title">NBA Player Props</h3>
+<p class="feature-desc">47 variables per player: rest days, matchup efficiency, ref tendencies, back-to-back schedules, home/away splits.</p>
+</div>
+<div class="feature-card">
+<div class="feature-icon">⚾</div>
+<h3 class="feature-title">MLB Pitcher Models</h3>
+<p class="feature-desc">ERA predictors, pitch efficiency ratings, fatigue curves, bullpen usage, ballpark factors, and platoon advantages.</p>
+</div>
+<div class="feature-card">
+<div class="feature-icon">⚽</div>
+<h3 class="feature-title">Soccer (15 Leagues)</h3>
+<p class="feature-desc">Premier League, La Liga, Serie A, Bundesliga, Ligue 1, plus Champions League and Europa Cup odds from 12 bookmakers.</p>
+</div>
+<div class="feature-card">
+<div class="feature-icon">🥊</div>
+<h3 class="feature-title">MMA Fight Analytics</h3>
+<p class="feature-desc">Style matchup modeling, reach/striking advantages, cardio curves over 5 rounds, submission probabilities.</p>
+</div>
+<div class="feature-card">
+<div class="feature-icon">📊</div>
+<h3 class="feature-title">Parlay EV Calculator</h3>
+<p class="feature-desc">Finds correlated legs, calculates true parlay odds vs market odds, identifies +EV opportunities across all sports.</p>
+</div>
+</div>
+</section>
+<section class="section" style="background:linear-gradient(180deg,var(--darker) 0%,rgba(34,197,94,.05) 100%)">
+<div class="pricing-card">
+<div style="font-size:.85rem;color:var(--primary);font-weight:600;letter-spacing:.1em">OTO #1 — SPORTS PREDICTION SUITE</div>
+<div class="pricing-amount">$67<span>/one-time</span></div>
+<p style="color:var(--text-dim);margin-bottom:1.5rem">One-time payment. Keep it forever. No subscriptions.</p>
+<ul style="list-style:none;text-align:left;margin:1.5rem 0">
+<li style="padding:.5rem 0;color:var(--text-dim)">✓ All 6 sports modules</li>
+<li style="padding:.5rem 0;color:var(--text-dim)">✓ Real-time injury updates</li>
+<li style="padding:.5rem 0;color:var(--text-dim)">✓ Weather integration</li>
+<li style="padding:.5rem 0;color:var(--text-dim)">✓ Line movement alerts</li>
+<li style="padding:.5rem 0;color:var(--text-dim)">✓ Parlay EV calculator</li>
+<li style="padding:.5rem 0;color:var(--text-dim)">✓ WebSocket live data</li>
+</ul>
+<a href="#" class="btn btn-primary" style="width:100%;justify-content:center">Get Sports Suite — $67</a>
+</div>
+<div class="guarantee">
+<div style="font-size:2rem">🛡️</div>
+<h3 style="margin-bottom:.5rem">30-Day Money-Back Guarantee</h3>
+<p style="color:var(--text-dim)">Win more or get your money back. No questions asked.</p>
+</div>
+</section>
+<footer>
+<p>© 2025 MiroFish.ai — Sports Suite Add-on</p>
+</footer>
+</body>
+<script>
+function updateCountdown(){const now=new Date();const end=new Date("2025-12-31");const diff=end-now;const d=Math.floor(diff/86400000);const h=Math.floor(diff%86400000/3600000);const m=Math.floor(diff%3600000/60000);const s=Math.floor(diff%60000/1000);document.getElementById("countdown").textContent=d.toString().padStart(2,"0")+" : "+h.toString().padStart(2,"0")+" : "+m.toString().padStart(2,"0")+" : "+s.toString().padStart(2,"0")}setInterval(updateCountdown,1000);updateCountdown();
+</script>
+</html>
